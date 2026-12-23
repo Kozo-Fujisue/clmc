@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article."
+title: "clmc: binned likelihoods for Monte Carlo simulations with reused parent events"
+type: software
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Fujisue
+    given-names: Kozo
+    affiliation: "Institute of Physics, Academia Sinica"
+preferred-citation:
+  type: article
+  title: "A binned likelihood for hierarchical Monte Carlo simulations"
+  status: in-preparation
+  authors:
+    - family-names: Fujisue
+      given-names: Kozo
+      affiliation: "Institute of Physics, Academia Sinica"

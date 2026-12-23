@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clmc"
+version = "1.0.0"
+description = "Binned likelihoods for Monte Carlo simulations with reused parent events"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Kozo Fujisue" }]
+dependencies = ["numpy", "scipy"]
+
+[project.optional-dependencies]
+examples = ["iminuit"]
+test = ["pytest"]
+
+[tool.setuptools]
+py-modules = ["clmc"]
