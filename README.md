@@ -49,20 +49,15 @@ def m2lnL(a):                              # a: fit parameters
 
 (`p`: nuisance parameters profiled, `m`: marginalized.)
 
-Recommendation: 
-- Start with `gauss_p`.
-- Use `par_p` if only a few parents feed the bins in which the MC fluctuation dominates.
+Recommendation:
+- Use `par_p` if the computing time allows. It does not rely on an estimated covariance.
   - It needs non-negative weights.
-- `diag_p` is adequate only if each parent feeds one or two bins.
+- Otherwise, use `gauss_p`. It is adequate unless only a few parents feed the bins in which the
+  MC fluctuation dominates.
+- `diag_p` is a further simplification, adequate only if each parent feeds one or two bins.
   It takes the uncentered moments, `lam, Ku = mc.predict(w, centered=False)`.
-  With one child per parent, it is Conway's likelihood ([arXiv:1103.0354](https://arxiv.org/abs/1103.0354)).
-- `gg_p` and `gg_m` need large observed counts in all bins.
-
-The functions return $-2\ln L$ without the terms that do not depend on the model. Use differences of one
-function, e.g. for a fit or an interval; the values of different functions should not be compared.
-
-If a bin contains data but no MC events, the prediction is zero and the result is `inf`.
-Merge such a bin with its neighbour, or exclude it from the fit range.
+  With one child per parent, it is Conway's likelihood.
+- `gg_p` and `gg_m` need large observed counts in all bins and an MC fluctuation that does not dominate.
 
 ## Bayesian analyses
 
