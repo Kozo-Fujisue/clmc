@@ -59,6 +59,9 @@ Recommendation:
   With one child per parent, it is Conway's likelihood.
 - `gg_p` and `gg_m` need large observed counts in all bins and an MC fluctuation that does not dominate.
 
+If a bin contains data but no MC events, the prediction is zero and the result is `inf`.
+Merge such a bin with its neighbour, or exclude it from the fit range.
+
 ## Bayesian analyses
 
 In the marginal likelihoods $L_\mathrm{Gauss}^\mathrm{m}$ 
