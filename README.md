@@ -1,11 +1,11 @@
 # clmc
 
-Binned likelihoods for hierarchical Monte Carlo (MC) simulations in which a **parent** event is reused for several
+Binned likelihoods for finite Monte Carlo (MC) simulations in which a **parent** event is reused for several
 **children**, for example one air shower passed many times through the detector simulation.
 The children of one parent are correlated, so `sum w^2` underestimates the MC uncertainty of a histogram.
 `clmc` computes the uncertainty from the parents and includes it in the likelihood.
 
-The method is described in K. Fujisue, *A binned likelihood for hierarchical Monte Carlo simulations*
+The method is described in K. Fujisue, *A binned likelihood for finite Monte Carlo simulations with correlated events*
 (in preparation).
 
 One file, `clmc.py`; needs only numpy and scipy.
@@ -43,7 +43,7 @@ def m2lnL(a):                              # a: fit parameters
 | function | paper | data | MC fluctuation | cost |
 |---|---|---|---|---|
 | `gauss_p(n, lam, K)` | $L_\mathrm{Gauss}^\mathrm{p}$ | Poisson | Gaussian, full covariance | `n_bins` equations |
-| `diag_p(n, lam, Ku)` | $L_\mathrm{diag}^\mathrm{p}$ | Poisson | Gaussian, no bin-to-bin correlation | closed form |
+| `diag_p(n, lam, K0)` | $L_\mathrm{diag}^\mathrm{p}$ | Poisson | Gaussian, no bin-to-bin correlation | closed form |
 | `gg_p(n, lam, K)`, `gg_m(n, lam, K)` | $L_\mathrm{GG}^\mathrm{p}$, $L_\mathrm{GG}^\mathrm{m}$ | Gaussian | Gaussian, full covariance | closed form |
 | `par_p(n, mc, w)` | $L_\mathrm{par}^\mathrm{p}$ | Poisson | one weight per parent | convex problem in `n_bins` + strata |
 
@@ -55,7 +55,7 @@ Recommendation:
 - Otherwise, use `gauss_p`. It is adequate unless only a few parents feed the bins in which the
   MC fluctuation dominates.
 - `diag_p` is a further simplification, adequate only if each parent feeds one or two bins.
-  It takes the uncentered moments, `lam, Ku = mc.predict(w, centered=False)`.
+  It takes the uncentered moments, `lam, K0 = mc.predict(w, centered=False)`.
   With one child per parent, it is Conway's likelihood.
 - `gg_p` and `gg_m` need large observed counts in all bins and an MC fluctuation that does not dominate.
 
@@ -77,8 +77,8 @@ pip install ".[test]" && pytest
 
 ## Citation
 
-If you use this code, please cite the paper: K. Fujisue, *A binned likelihood for hierarchical Monte Carlo
-simulations* (in preparation).
+If you use this code, please cite the paper: K. Fujisue, *A binned likelihood for finite Monte Carlo
+simulations with correlated events* (in preparation).
 
 ## License
 

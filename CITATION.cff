@@ -10,7 +10,7 @@ authors:
     affiliation: "Institute of Physics, Academia Sinica"
 preferred-citation:
   type: article
-  title: "A binned likelihood for hierarchical Monte Carlo simulations"
+  title: "A binned likelihood for finite Monte Carlo simulations with correlated events"
   status: in-preparation
   authors:
     - family-names: Fujisue

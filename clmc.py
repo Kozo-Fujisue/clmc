@@ -78,7 +78,7 @@ class ParentMC:
         """Weighted histogram lam (n_bins,) and its MC covariance (n_bins, n_bins).
 
         centered=True  : K-hat, for gauss_p, gg_p and gg_m
-        centered=False : K-hat^u (second moments about zero), for diag_p
+        centered=False : K-hat^0 (second moments about zero), for diag_p
         """
         S = self.parent_histograms(w)
         if not centered:
@@ -142,14 +142,14 @@ def gauss_p(n, lam, K):
     return float(_deviance(n, np.maximum(lam + d, 0.0)) + y @ d)
 
 
-def diag_p(n, lam, Ku):
+def diag_p(n, lam, K0):
     """L_diag^p: as gauss_p, but without bin-to-bin correlation (closed form).
 
-    Ku : uncentered moments, mc.predict(w, centered=False)[1], or their diagonal (n_bins,).
+    K0 : uncentered moments, mc.predict(w, centered=False)[1], or their diagonal (n_bins,).
     With one child per parent this is Conway's likelihood (arXiv:1103.0354).
     """
-    Ku = np.asarray(Ku, float)
-    n, lam, V = _check(n, lam, np.diag(Ku) if Ku.ndim == 1 else Ku)
+    K0 = np.asarray(K0, float)
+    n, lam, V = _check(n, lam, np.diag(K0) if K0.ndim == 1 else K0)
     if lam is None:
         return np.inf
     v = np.diag(V)
