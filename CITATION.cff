@@ -11,7 +11,10 @@ authors:
 preferred-citation:
   type: article
   title: "A binned likelihood for finite Monte Carlo simulations with correlated events"
-  status: in-preparation
+  status: preprint
+  year: 2026
+  doi: 10.48550/arXiv.2612.50066
+  url: "https://arxiv.org/abs/2612.50066"
   authors:
     - family-names: Fujisue
       given-names: Kozo

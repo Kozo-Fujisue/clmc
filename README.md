@@ -6,7 +6,7 @@ The children of one parent are correlated, so `sum w^2` underestimates the MC un
 `clmc` computes the uncertainty from the parents and includes it in the likelihood.
 
 The method is described in K. Fujisue, *A binned likelihood for finite Monte Carlo simulations with correlated events*
-(in preparation).
+([arXiv:2612.50066](https://arxiv.org/abs/2612.50066)).
 
 One file, `clmc.py`; needs only numpy and scipy.
 
@@ -78,7 +78,18 @@ pip install ".[test]" && pytest
 ## Citation
 
 If you use this code, please cite the paper: K. Fujisue, *A binned likelihood for finite Monte Carlo
-simulations with correlated events* (in preparation).
+simulations with correlated events*, [arXiv:2612.50066](https://arxiv.org/abs/2612.50066)
+
+```bibtex
+@article{Fujisue:2026clmc,
+    author = "Fujisue, Kozo",
+    title = "{A binned likelihood for finite Monte Carlo simulations with correlated events}",
+    eprint = "2612.50066",
+    archivePrefix = "arXiv",
+    primaryClass = "astro-ph.IM",
+    year = "2026"
+}
+```
 
 ## License
 
